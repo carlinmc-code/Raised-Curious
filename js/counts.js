@@ -4,7 +4,7 @@ window.RC_COUNTS = {
   "experiments": 272,
   "scienceGames": 12,
   "weekendLists": 52,
-  "generated": "2026-11-08"
+  "generated": "2026-11-15"
 };
 (function(){
   function fill(){
