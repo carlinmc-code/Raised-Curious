@@ -780,3 +780,7 @@
 [2026-11-29T15:18:59.192Z] Generating weekly report...
 [2026-11-29T15:18:59.195Z] ✓ Weekly report saved
 [2026-11-29T15:18:59.195Z] === Run complete ===
+[2026-12-06T15:26:16.713Z] === RaisedCurious nightly run — Day 0 (Sun) ===
+[2026-12-06T15:26:16.715Z] Generating weekly report...
+[2026-12-06T15:26:16.718Z] ✓ Weekly report saved
+[2026-12-06T15:26:16.718Z] === Run complete ===

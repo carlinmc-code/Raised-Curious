@@ -291,5 +291,14 @@
       "new-weekend-lists.json": 0,
       "new-printables.json": 0
     }
+  },
+  {
+    "weekEnding": "2026-12-06",
+    "season": "winter",
+    "generated": {
+      "new-experiments.json": 0,
+      "new-weekend-lists.json": 0,
+      "new-printables.json": 0
+    }
   }
 ]
