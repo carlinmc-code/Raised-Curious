@@ -81,7 +81,8 @@ jobs:
         run: |
           git config user.name "RaisedCurious Bot"
           git config user.email "bot@raisedcurious.com"
-          git add -A
+          # Stage generated outputs only, never dependency-install changes.
+          git add -- data js/experiments-data.js js/counts.js printables/generated
           if git diff --staged --quiet; then
             echo "No changes to commit — skipping push."
           else

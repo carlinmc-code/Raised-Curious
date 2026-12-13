@@ -59,7 +59,8 @@
 
 <main style="padding: 60px 24px 80px;">
   <div style="max-width:1200px; margin:0 auto;">
-    <div class="outside-grid">
+    <p id="outside-status" role="status"></p>
+    <div class="outside-grid" id="outside-grid">
       <a href="#" class="outside-card">
         <div class="outside-card__img" style="background: linear-gradient(135deg, #D4EDDA 0%, #A8D5B5 100%);">🌿</div>
         <div class="outside-card__body">
@@ -166,5 +167,25 @@
   <div class="site-footer__bottom"><span>© 2026 RaisedCurious.com</span><span>Tampa, FL</span></div>
 </footer>
 <script src="../js/site.js"></script>
+<script src="../js/content.js"></script>
+<script>
+RC_CONTENT.load('../data/outside-guides.json', 'outside').then(records => {
+  records.forEach(item => {
+    const guide = document.createElement('details');
+    guide.className = 'outside-card';
+    const esc = RC_CONTENT.escape;
+    guide.innerHTML = `<summary class="outside-card__body">
+      <div class="outside-card__label">${esc(item.label)}</div>
+      <div class="outside-card__title">${esc(item.title)}</div>
+      <p class="outside-card__desc">${esc(item.intro)}</p>
+      <p>${esc(item.ageRange)} · ${esc(item.timeNeeded)} · ${esc(item.location)}</p>
+      <span>Open guide →</span>
+    </summary><ol>${item.items.map(step => `<li><strong>${esc(step.t)}</strong><p>${esc(step.s)}</p></li>`).join('')}</ol>`;
+    document.getElementById('outside-grid').appendChild(guide);
+  });
+}).catch(() => {
+  document.getElementById('outside-status').textContent = 'Additional guides could not be loaded. The original activity ideas are still available.';
+});
+</script>
 </body>
 </html>

@@ -74,7 +74,8 @@
       </div>
     </div>
 
-    <div class="printables-grid">
+    <p id="printables-status" role="status"></p>
+    <div class="printables-grid" id="printables-grid">
       <div class="print-card">
         <div class="print-card__preview" style="background: linear-gradient(135deg, #D4EDDA, #A8D5B5);">🌿<span class="print-card__new">New this week</span></div>
         <div class="print-card__body">
@@ -172,5 +173,30 @@
   <div class="site-footer__bottom"><span>© 2026 RaisedCurious.com</span><span>Tampa, FL</span></div>
 </footer>
 <script src="../js/site.js"></script>
+<script src="../js/content.js"></script>
+<script>
+RC_CONTENT.load('../data/printables.json', 'printable').then(records => {
+  const grid = document.getElementById('printables-grid');
+  records.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'print-card';
+    const esc = RC_CONTENT.escape;
+    card.innerHTML = `
+      <div class="print-card__preview">📝</div>
+      <div class="print-card__body">
+        <div class="print-card__type">${esc(item.type)}</div>
+        <div class="print-card__title">${esc(item.title)}</div>
+        <p class="print-card__desc">${esc(item.description)}</p>
+      </div>
+      <div class="print-card__foot">
+        <span class="print-card__meta">${esc(item.ageRange)} · ${esc(item.timeNeeded)}</span>
+        <a class="print-card__btn" href="${esc(item.pdf)}" target="_blank" rel="noopener">🖨️ Download PDF</a>
+      </div>`;
+    grid.appendChild(card);
+  });
+}).catch(() => {
+  document.getElementById('printables-status').textContent = 'Additional printables could not be loaded. The original PDFs are still available.';
+});
+</script>
 </body>
 </html>

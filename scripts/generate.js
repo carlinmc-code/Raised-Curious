@@ -8,6 +8,7 @@
 const Anthropic = require('@anthropic-ai/sdk');
 const fs = require('fs');
 const path = require('path');
+const { normalize } = require('./content');
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -63,7 +64,7 @@ Return ONLY this JSON:
 }`
   );
   try {
-    const exp = JSON.parse(raw.trim());
+    const exp = normalize('experiment', { ...JSON.parse(raw.trim()), dateAdded: TODAY });
     const outPath = path.join('data', 'new-experiments.json');
     let existing = [];
     if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -72,8 +73,7 @@ Return ONLY this JSON:
     log(`✓ Experiment saved: ${exp.name}`);
     return exp;
   } catch(e) {
-    log(`✗ Experiment parse failed: ${e.message}`);
-    return null;
+    throw new Error(`Experiment validation failed: ${e.message}`);
   }
 }
 
@@ -105,7 +105,7 @@ Return ONLY this JSON:
 }`
   );
   try {
-    const list = JSON.parse(raw.trim());
+    const list = normalize('weekend', { ...JSON.parse(raw.trim()), dateAdded: TODAY });
     const outPath = path.join('data', 'new-weekend-lists.json');
     let existing = [];
     if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -114,8 +114,7 @@ Return ONLY this JSON:
     log(`✓ Weekend list saved: ${list.title}`);
     return list;
   } catch(e) {
-    log(`✗ Weekend list parse failed: ${e.message}`);
-    return null;
+    throw new Error(`Weekend list validation failed: ${e.message}`);
   }
 }
 
@@ -175,11 +174,11 @@ async function generatePrintable() {
   log('Generating printable activity...');
   const raw = await generate(
     `You write printable activity content for raisedcurious.com. Output ONLY valid JSON. No markdown.`,
-    `Generate a printable activity for ${SEASON}. Could be a scavenger hunt, word search, crossword, activity sheet, observation log, or checklist. Be specific and genuinely useful.
+    `Generate a printable activity for ${SEASON}. Use a scavenger hunt, activity sheet, observation log, or checklist with written or drawn responses. Do not generate word searches or crosswords; the PDF template does not create puzzle grids. Be specific and genuinely useful.
 
 Return ONLY this JSON:
 {
-  "type": "Scavenger Hunt|Word Search|Activity Sheet|Observation Log|Checklist",
+  "type": "Scavenger Hunt|Activity Sheet|Observation Log|Checklist",
   "title": "Printable title",
   "ageRange": "Ages X-Y",
   "season": "${SEASON}",
@@ -192,7 +191,7 @@ Return ONLY this JSON:
 }`
   );
   try {
-    const printable = JSON.parse(raw.trim());
+    const printable = normalize('printable', { ...JSON.parse(raw.trim()), dateAdded: TODAY });
     const outPath = path.join('data', 'new-printables.json');
     let existing = [];
     if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -201,8 +200,7 @@ Return ONLY this JSON:
     log(`✓ Printable saved: ${printable.title}`);
     return printable;
   } catch(e) {
-    log(`✗ Printable parse failed: ${e.message}`);
-    return null;
+    throw new Error(`Printable validation failed: ${e.message}`);
   }
 }
 
@@ -285,7 +283,7 @@ Return ONLY this JSON:
 }`
   );
   try {
-    const guide = JSON.parse(raw.trim());
+    const guide = normalize('outside', { ...JSON.parse(raw.trim()), dateAdded: TODAY });
     const outPath = path.join('data', 'new-outside-guides.json');
     let existing = [];
     if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
@@ -294,8 +292,7 @@ Return ONLY this JSON:
     log(`✓ Outside guide saved: ${guide.title}`);
     return guide;
   } catch(e) {
-    log(`✗ Outside guide parse failed: ${e.message}`);
-    return null;
+    throw new Error(`Outside guide validation failed: ${e.message}`);
   }
 }
 
