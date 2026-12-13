@@ -2,44 +2,39 @@
 /**
  * RaisedCurious.com — Nightly Content Generator
  * Runs at 1am ET via GitHub Actions
- * Calls Claude API → generates content → commits to repo → Cloudflare Pages deploys
+ * Produces a review-only artifact. Never changes site data or publishes.
  */
 
-const Anthropic = require('@anthropic-ai/sdk');
+const { createProviders, validateDraft } = require('./draft-providers');
 const fs = require('fs');
 const path = require('path');
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-// ── Determine what to generate based on day of week ──────────────────────────
-const DAY = new Date().getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
-const TODAY = new Date().toISOString().split('T')[0];
-const SEASON = getSeason();
+const now = new Date();
+const local = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+}).formatToParts(now);
+const datePart = type => local.find(part => part.type === type).value;
+const TODAY = [datePart('year'), datePart('month'), datePart('day')].join('-');
+const DAY = new Date(TODAY + 'T12:00:00Z').getUTCDay();
+const month = Number(datePart('month'));
+const SEASON = month >= 3 && month <= 5 ? 'spring'
+  : month >= 6 && month <= 8 ? 'summer'
+  : month >= 9 && month <= 11 ? 'fall' : 'winter';
 
-function getSeason() {
-  const m = new Date().getMonth() + 1;
-  if (m >= 3 && m <= 5) return 'spring';
-  if (m >= 6 && m <= 8) return 'summer';
-  if (m >= 9 && m <= 11) return 'fall';
-  return 'winter';
+function isRecent(record) {
+  const date = Date.parse(record?.dateAdded || record?.dateGenerated || '');
+  return Number.isFinite(date) && date <= now.getTime() &&
+    date >= now.getTime() - 7 * 24 * 60 * 60 * 1000;
 }
 
-// ── Daily log ─────────────────────────────────────────────────────────────────
 function log(msg) {
-  const line = `[${new Date().toISOString()}] ${msg}`;
-  console.log(line);
-  fs.appendFileSync('generation-log.txt', line + '\n');
+  console.log(msg);
 }
 
-// ── Core Claude call ──────────────────────────────────────────────────────────
+let providers;
 async function generate(systemPrompt, userPrompt) {
-  const msg = await client.messages.create({
-    model: 'claude-sonnet-4-6',
-    max_tokens: 1500,
-    system: systemPrompt,
-    messages: [{ role: 'user', content: userPrompt }]
-  });
-  return msg.content[0].text;
+  return providers.draft(systemPrompt, userPrompt);
 }
 
 // ── MONDAY: New experiment ────────────────────────────────────────────────────
@@ -62,19 +57,7 @@ Return ONLY this JSON:
   "next": "Try This Next extension idea"
 }`
   );
-  try {
-    const exp = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'new-experiments.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...exp, dateAdded: TODAY });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log(`✓ Experiment saved: ${exp.name}`);
-    return exp;
-  } catch(e) {
-    log(`✗ Experiment parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── TUESDAY: Weekend checklist ────────────────────────────────────────────────
@@ -104,19 +87,7 @@ Return ONLY this JSON:
   "tags": ["Ages X-Y", "Duration", "Indoor/Outdoor"]
 }`
   );
-  try {
-    const list = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'new-weekend-lists.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...list, dateAdded: TODAY });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log(`✓ Weekend list saved: ${list.title}`);
-    return list;
-  } catch(e) {
-    log(`✗ Weekend list parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── WEDNESDAY: Social posts ───────────────────────────────────────────────────
@@ -129,7 +100,7 @@ async function generateSocialPosts() {
     const expPath = path.join('data', 'new-experiments.json');
     if (fs.existsSync(expPath)) {
       const exps = JSON.parse(fs.readFileSync(expPath, 'utf8'));
-      const latest = exps[exps.length - 1];
+      const latest = exps.filter(isRecent).at(-1);
       if (latest) weekContent = `${latest.name} — ${latest.why}`;
     }
   } catch(e) {}
@@ -155,19 +126,7 @@ Return ONLY this JSON:
   ]
 }`
   );
-  try {
-    const posts = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'social-posts.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...posts, dateGenerated: TODAY });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log('✓ Social posts saved');
-    return posts;
-  } catch(e) {
-    log(`✗ Social posts parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── THURSDAY: Printable activity ─────────────────────────────────────────────
@@ -191,19 +150,7 @@ Return ONLY this JSON:
   }
 }`
   );
-  try {
-    const printable = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'new-printables.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...printable, dateAdded: TODAY });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log(`✓ Printable saved: ${printable.title}`);
-    return printable;
-  } catch(e) {
-    log(`✗ Printable parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── FRIDAY: Newsletter draft ──────────────────────────────────────────────────
@@ -216,7 +163,7 @@ async function generateNewsletter() {
     paths.forEach(p => {
       if (fs.existsSync(p)) {
         const items = JSON.parse(fs.readFileSync(p, 'utf8'));
-        const latest = items[items.length-1];
+        const latest = items.filter(isRecent).at(-1);
         if (latest) weekSummary += `\n- ${latest.title || latest.name || 'New content'}`;
       }
     });
@@ -241,19 +188,7 @@ Return ONLY this JSON:
   "closing": "1-2 sentence warm sign-off"
 }`
   );
-  try {
-    const newsletter = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'newsletters.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...newsletter, dateGenerated: TODAY, status: 'draft' });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log('✓ Newsletter draft saved');
-    return newsletter;
-  } catch(e) {
-    log(`✗ Newsletter parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── SATURDAY: Outside guide ───────────────────────────────────────────────────
@@ -284,19 +219,7 @@ Return ONLY this JSON:
   ]
 }`
   );
-  try {
-    const guide = JSON.parse(raw.trim());
-    const outPath = path.join('data', 'new-outside-guides.json');
-    let existing = [];
-    if (fs.existsSync(outPath)) existing = JSON.parse(fs.readFileSync(outPath, 'utf8'));
-    existing.push({ ...guide, dateAdded: TODAY });
-    fs.writeFileSync(outPath, JSON.stringify(existing, null, 2));
-    log(`✓ Outside guide saved: ${guide.title}`);
-    return guide;
-  } catch(e) {
-    log(`✗ Outside guide parse failed: ${e.message}`);
-    return null;
-  }
+  return raw;
 }
 
 // ── SUNDAY: Weekly report ─────────────────────────────────────────────────────
@@ -320,34 +243,42 @@ async function generateWeeklyReport() {
       report.generated[f] = thisWeek.length;
     }
   });
-  fs.writeFileSync(path.join('data', 'weekly-reports.json'),
-    JSON.stringify([...(fs.existsSync('data/weekly-reports.json') ? JSON.parse(fs.readFileSync('data/weekly-reports.json','utf8')) : []), report], null, 2));
-  log('✓ Weekly report saved');
   return report;
 }
 
-// ── MAIN ──────────────────────────────────────────────────────────────────────
-async function main() {
-  log(`=== RaisedCurious nightly run — Day ${DAY} (${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][DAY]}) ===`);
+const calendar = ['weekly-report', 'experiment', 'weekend', 'social', 'printable', 'newsletter', 'outside'];
+const jobs = {
+  'weekly-report': generateWeeklyReport,
+  experiment: generateExperiment,
+  weekend: generateWeekendList,
+  social: generateSocialPosts,
+  printable: generatePrintable,
+  newsletter: generateNewsletter,
+  outside: generateOutsideGuide
+};
 
-  // Ensure data directory exists
-  if (!fs.existsSync('data')) fs.mkdirSync('data', { recursive: true });
-
-  try {
-    switch (DAY) {
-      case 1: await generateExperiment(); break;      // Monday
-      case 2: await generateWeekendList(); break;     // Tuesday
-      case 3: await generateSocialPosts(); break;     // Wednesday
-      case 4: await generatePrintable(); break;       // Thursday
-      case 5: await generateNewsletter(); break;      // Friday
-      case 6: await generateOutsideGuide(); break;    // Saturday
-      case 0: await generateWeeklyReport(); break;    // Sunday
-    }
-    log('=== Run complete ===');
-  } catch(err) {
-    log(`✗ Fatal error: ${err.message}`);
-    process.exit(1);
-  }
+async function main(env = process.env, fetchImpl = globalThis.fetch) {
+  const requested = env.RC_DRAFT_TASK || 'auto';
+  const task = requested === 'auto' ? calendar[DAY] : requested;
+  if (!Object.hasOwn(jobs, task)) throw new Error('Unrecognized draft task');
+  const outDir = path.resolve('review-output');
+  const file = path.join(outDir, TODAY + '-' + task + '.json');
+  if (fs.existsSync(file)) throw new Error('Draft already exists: move it out of review-output before regenerating');
+  if (task !== 'weekly-report') providers = createProviders(env, fetchImpl);
+  const draft = await jobs[task]();
+  if (task !== 'weekly-report') validateDraft(task, draft);
+  const review = task === 'weekly-report' ? null : await providers.review(task, draft);
+  const result = { date: TODAY, task, status: 'pending_human_review', draft, review };
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
+  log('Created a review-only file: ' + path.basename(file));
+  return result;
 }
 
-main();
+if (require.main === module) {
+  main().catch(error => {
+    console.error('Draft run stopped: ' + error.message);
+    process.exitCode = 1;
+  });
+}
+module.exports = { main };

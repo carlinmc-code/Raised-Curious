@@ -5,9 +5,6 @@
   "main": "scripts/generate.js",
   "scripts": {
     "generate": "node scripts/generate.js",
-    "test": "node -e \"console.log('Generator ready. Run: npm run generate');\""
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.24.3"
+    "test": "node --test scripts/draft-workflow.test.js"
   }
 }
