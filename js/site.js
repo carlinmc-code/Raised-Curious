@@ -53,14 +53,14 @@
   if (!form) return;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const input = form.querySelector('input[type="email"]');
-    const btn = form.querySelector('button');
-    if (input && btn) {
-      btn.textContent = '✓ You\'re in!';
-      btn.style.background = '#C9922A';
-      input.value = '';
-      input.disabled = true;
-      btn.disabled = true;
+    // No subscription endpoint is configured. Never report an unsent signup.
+    let status = form.parentElement.querySelector('[data-newsletter-status]');
+    if (!status) {
+      status = document.createElement('p');
+      status.setAttribute('data-newsletter-status', '');
+      status.setAttribute('role', 'status');
+      form.insertAdjacentElement('afterend', status);
     }
+    status.textContent = 'Newsletter signup is temporarily unavailable. You have not been subscribed. Please check back soon.';
   });
 })();
