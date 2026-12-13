@@ -1,92 +1,53 @@
-# ─────────────────────────────────────────────────────────────
-# RaisedCurious — Nightly content pipeline
-# Runs 1am ET (6am UTC). Generates content via Claude API,
-# integrates it into live site data files, commits, pushes.
-# Cloudflare Pages auto-deploys on push.
-#
-# Weekly cadence (driven by day-of-week logic in generate.js):
-#   Mon → new experiment     → merged into js/experiments-data.js
-#   Tue → weekend checklist  → merged into data/weekend-lists.json
-#   Wed → social posts       → staged in data/social-posts.json
-#   Thu → new printable      → merged into data/printables.json
-#   Fri → newsletter draft   → staged in data/newsletters.json
-#   Sat → outdoor guide      → merged into data/outside-guides.json
-#   Sun → weekly summary     → appended to data/CHANGELOG.md
-# ─────────────────────────────────────────────────────────────
-name: Nightly Content
+name: RaisedCurious reviewed drafts
 
 on:
   schedule:
-    - cron: '0 6 * * *'   # 1am ET (6am UTC) daily
-  workflow_dispatch:       # manual trigger from Actions tab for testing
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Draft type (auto follows the existing weekly cadence)
+        type: choice
+        default: auto
+        options: [auto, experiment, weekend, social, printable, newsletter, outside, weekly-report]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: raisedcurious-reviewed-drafts
+  cancel-in-progress: false
 
 jobs:
-  generate-and-publish:
+  prepare-draft:
+    # Manual runs are owner-only on main. A repository variable opts into scheduled API use.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' && vars.RC_SCHEDULED_DRAFTS == 'true') ||
+       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 6
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          token: ${{ secrets.GH_TOKEN }}
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Install deps
-        run: |
-          # Use lockfile if present for reproducibility, otherwise plain install
-          if [ -f package-lock.json ]; then
-            npm ci
-          elif [ -f package.json ]; then
-            npm install
-          fi
-          # Ensure Anthropic SDK is available — install if not already in node_modules
-          node -e "require('@anthropic-ai/sdk')" 2>/dev/null || npm install --no-save @anthropic-ai/sdk
-
-      - name: Generate content
+          node-version: '22'
+      - name: Verify draft workflow with local test data
+        run: npm test
+      - name: Prepare draft and review notes
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          if [ -f scripts/generate.js ]; then
-            node scripts/generate.js
-          else
-            echo "scripts/generate.js not found — skipping generation step"
-          fi
-
-      - name: Integrate new content into live site
-        run: |
-          if [ -f scripts/integrate.js ]; then
-            node scripts/integrate.js
-          else
-            echo "scripts/integrate.js not found — skipping integration step"
-          fi
-
-      - name: Recompute displayed counts
-        run: |
-          if [ -f scripts/counts.js ]; then
-            node scripts/counts.js
-          else
-            echo "scripts/counts.js not found — skipping count refresh"
-          fi
-
-      - name: Commit & push
-        run: |
-          git config user.name "RaisedCurious Bot"
-          git config user.email "bot@raisedcurious.com"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "No changes to commit — skipping push."
-          else
-            DAY=$(date -u +%A)
-            git commit -m "Nightly: ${DAY} content update"
-            git push origin main
-            echo "Pushed nightly ${DAY} update. Cloudflare Pages will deploy."
-          fi
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          RC_OPENAI_MODEL: ${{ vars.RC_OPENAI_MODEL }}
+          RC_XAI_MODEL: ${{ vars.RC_XAI_MODEL }}
+          RC_DRAFT_TASK: ${{ inputs.task || 'auto' }}
+        run: node scripts/generate.js
+      - name: Save drafts for human editorial review
+        uses: actions/upload-artifact@v4
+        with:
+          name: raisedcurious-draft-${{ github.run_id }}
+          path: review-output/*.json
+          retention-days: 14
+          if-no-files-found: error

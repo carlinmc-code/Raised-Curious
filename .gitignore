@@ -5,3 +5,6 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Editorial drafts are workflow artifacts, not public site files
+review-output/
