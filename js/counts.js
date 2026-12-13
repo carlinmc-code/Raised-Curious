@@ -3,8 +3,9 @@
 window.RC_COUNTS = {
   "experiments": 272,
   "scienceGames": 12,
-  "weekendLists": 52,
-  "generated": "2026-12-06"
+  "weekendLists": 30,
+  "printables": 27,
+  "generated": "2026-12-13"
 };
 (function(){
   function fill(){

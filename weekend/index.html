@@ -97,6 +97,7 @@
 
 <main style="padding: 0 24px 80px;">
   <div style="max-width:1200px; margin:0 auto;">
+    <p id="weekend-status" role="status"></p>
     <div class="lists-grid" id="lists-grid"></div>
   </div>
 </main>
@@ -142,8 +143,9 @@
 </footer>
 
 <script src="../js/site.js"></script>
+<script src="../js/content.js"></script>
 <script>
-const LISTS = [
+let LISTS = [
   { id:1, season:'spring', outdoor:true, accent:'#2D5A3D', title:'20 Signs of Spring Scavenger Hunt', intro:'Spring is full of tiny miracles happening right in your backyard. This list turns a casual walk into a scientific expedition. Bring a notebook and check things off as you spot them.', items:[{t:'Find a bird actively building a nest',s:'Look in shrubs and low trees'},{t:'Spot the first wildflower of the season',s:'Photograph it and try to identify the species'},{t:'Watch an earthworm after rain',s:'They surface to avoid drowning — count how many you see'},{t:'Listen for frogs at dusk',s:'They call loudest on warm evenings near water'},{t:'Grow something from a single seed',s:'A bean in a damp paper towel shows the root first'},{t:'Find a butterfly or moth',s:'Check milkweed for Monarchs specifically'},{t:'Count the rings in a fallen log',s:'Each ring is one year of growth'},{t:'Look for a spider web with dew',s:'Early morning is best — they disappear by midday'},{t:'Find an animal burrow or den',s:'Rabbit, mole, or groundhog holes are easiest to spot'},{t:'Catch a tadpole in a net and release it',s:'Look in shallow pond edges'},{t:'Press a flower between two heavy books',s:'Will be dry and beautiful in a week'},{t:'Walk outside at night and identify one star',s:'Orion or the Big Dipper are easiest in spring'},{t:'Smell 5 different plants',s:'Crush a leaf and breathe in — each plant smells different'},{t:'Find an ant trail and trace it back to the colony',s:'Follow the ants carrying food — they always know the way'},{t:'Watch clouds for 10 minutes and describe their shapes',s:'Name the type: cumulus, stratus, or cirrus'}], tags:['Ages 4–14','1–3 hrs','Outdoors']},
   { id:2, season:'rainy', indoor:true, accent:'#8C62A0', title:'Rainy Day Laboratory Session', intro:'A rainy Saturday is a gift if you treat it right. Clear the kitchen table, get out the measuring cups, and pick three experiments from The Lab. This is the checklist that turns a disappointing weather day into the one they remember.', items:[{t:'Pick 3 experiments from The Lab',s:'Let each kid pick one — no arguing'},{t:'Set up an experiment journal',s:'A notebook with date, hypothesis, and result for each'},{t:'Build something entirely from cardboard',s:'Give them a challenge: tallest tower, strongest bridge'},{t:'Cook one recipe from scratch',s:'Something with chemistry: bread, cookies, or a roux'},{t:'Read one chapter aloud together',s:'Take turns with a paragraph each'},{t:'Learn one card trick',s:'YouTube has excellent beginner tutorials'},{t:'Write a 5-sentence story then illustrate it',s:'No screen time required'},{t:'Play a board game all the way through',s:'No phones at the table'},{t:'Have a "museum": display everything made today',s:'Put labels on everything and do a formal tour'},{t:'Write a list of 10 questions you want answered',s:'Research 3 of them together'}], tags:['All ages','All day','Indoors']},
   { id:3, season:'fall', outdoor:true, indoor:true, accent:'#C4522A', title:'Classic Fall Weekend Bucket List', intro:"Fall is the best season for scientific observation. Everything is changing visibly and measurably. This list mixes outdoor exploration with kitchen projects that explain the science of what's happening outside.", items:[{t:'Make leaf rubbings and try to identify each species',s:'Field guides work; so does iNaturalist on your phone'},{t:'Time how long a maple samara (helicopter seed) spins',s:'Drop from different heights — does height affect spin time?'},{t:'Press and preserve 5 autumn leaves',s:'Heaviest books, 10 days — they last for years'},{t:'Make apple cider from scratch',s:'A hand-crank press is under $30 at most hardware stores'},{t:'Count the rings in a fallen tree log',s:'Find one that fell recently — count precisely'},{t:'Ferment something: sourdough starter or simple pickles',s:'Lacto-fermented pickles take 3 days and require only salt'},{t:'Build a bird feeder from a pine cone and peanut butter',s:'Roll in birdseed — watch who comes within an hour'},{t:'Identify 3 animal tracks in mud or soft ground',s:'Get a track guide at the library'},{t:'Watch the sunset and note the exact time',s:'Track it weekly — it gets earlier every day now'},{t:'Carve or paint a pumpkin with a science theme',s:'DNA helix? Periodic table? Solar system?'}], tags:['Ages 5–16','Weekend','Mixed']},
@@ -166,16 +168,17 @@ function renderLists() {
       (activeFilter === 'indoor' && list.indoor) ||
       (activeFilter === 'outdoor' && list.outdoor) ||
       (activeFilter === 'rainy' && list.season === 'rainy');
+    const accent = /^#[0-9a-f]{6}$/i.test(list.accent || '') ? list.accent : 'var(--forest)';
     const card = document.createElement('div');
     card.className = 'list-card' + (visible ? ' visible' : '');
     card.innerHTML = `
-      <div class="list-card__accent" style="background:${list.accent}"></div>
+      <div class="list-card__accent" style="background:${accent}"></div>
       <div class="list-card__head">
-        <div class="list-card__season">${list.tags.join(' · ')}</div>
-        <div class="list-card__title">${list.title}</div>
+        <div class="list-card__season">${RC_CONTENT.escape(list.tags.join(' · '))}</div>
+        <div class="list-card__title">${RC_CONTENT.escape(list.title)}</div>
       </div>
       <ul class="list-card__items">
-        ${list.items.slice(0,5).map(i=>`<li>${i.t}</li>`).join('')}
+        ${list.items.slice(0,5).map(i=>`<li>${RC_CONTENT.escape(i.t)}</li>`).join('')}
         ${list.items.length > 5 ? `<li style="color:var(--ink-light)">+ ${list.items.length - 5} more items</li>` : ''}
       </ul>
       <div class="list-card__foot">
@@ -200,7 +203,11 @@ function openList(id) {
   const list = LISTS.find(l => l.id === id);
   if (!list) return;
   currentListId = id;
-  const saved = JSON.parse(localStorage.getItem('rc-list-' + id) || '[]');
+  let saved = [];
+  try {
+    const value = JSON.parse(localStorage.getItem('rc-list-' + id) || '[]');
+    if (Array.isArray(value)) saved = value;
+  } catch (_) { /* A damaged or blocked saved checklist must not prevent opening. */ }
   document.getElementById('m-season').textContent = list.tags.join(' · ');
   document.getElementById('m-title').textContent = list.title;
   document.getElementById('m-intro').textContent = list.intro;
@@ -208,13 +215,13 @@ function openList(id) {
   cl.innerHTML = list.items.map((item, i) => `
     <li class="${saved.includes(i) ? 'checked' : ''}" data-i="${i}">
       <div class="checklist-box"></div>
-      <div class="check-text">${item.t}${item.s ? `<div class="check-sub">${item.s}</div>` : ''}</div>
+      <div class="check-text">${RC_CONTENT.escape(item.t)}${item.s ? `<div class="check-sub">${RC_CONTENT.escape(item.s)}</div>` : ''}</div>
     </li>`).join('');
   cl.querySelectorAll('li').forEach(li => {
     li.addEventListener('click', () => {
       li.classList.toggle('checked');
       const done = [...cl.querySelectorAll('li.checked')].map(l => parseInt(l.dataset.i));
-      localStorage.setItem('rc-list-' + id, JSON.stringify(done));
+      try { localStorage.setItem('rc-list-' + id, JSON.stringify(done)); } catch (_) { /* Checking still works without storage. */ }
       updateProgress(id);
     });
   });
@@ -235,6 +242,12 @@ document.getElementById('backdrop').addEventListener('click', e => { if (e.targe
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeList(); });
 
 renderLists();
+RC_CONTENT.load('../data/weekend-lists.json', 'weekend').then(records => {
+  LISTS = RC_CONTENT.unique([...LISTS, ...records]);
+  renderLists();
+}).catch(() => {
+  document.getElementById('weekend-status').textContent = 'Additional lists could not be loaded. The original lists are still available.';
+});
 </script>
 </body>
 </html>

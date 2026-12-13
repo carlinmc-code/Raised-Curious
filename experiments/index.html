@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Lab — 250 Science Experiments · Raised Curious</title>
-<meta name="description" content="250 real science experiments using household materials. Chemistry, physics, biology, earth science, engineering, and math. Sorted by age and difficulty.">
+<title>The Lab — Science Experiments · Raised Curious</title>
+<meta name="description" content="Real science experiments using household materials. Chemistry, physics, biology, earth science, engineering, and math. Sorted by age and difficulty.">
 <link rel="stylesheet" href="../css/site.css">
 <style>
 .controls {
@@ -153,7 +153,7 @@
 <div class="page-hero">
   <div class="page-hero__inner">
     <p class="page-hero__eyebrow">The Lab</p>
-    <h1>250 Real Science Experiments</h1>
+    <h1><span data-count="experiments">272</span> Real Science Experiments</h1>
     <p>Chemistry, physics, biology, earth science, engineering, and math. All using materials from your kitchen or pantry. Sorted by difficulty so you always know where to start.</p>
   </div>
 </div>
@@ -214,7 +214,7 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__brand"><div class="logo">Raised<span>Curious</span></div><p>250 experiments. All free. All real science.</p></div>
+    <div class="site-footer__brand"><div class="logo">Raised<span>Curious</span></div><p><span data-count="experiments">272</span> experiments. All free. All real science.</p></div>
     <div class="site-footer__col"><h5>The Lab</h5><ul><li><a href="#beginner">🌱 Beginner</a></li><li><a href="#explorer">🔭 Explorer</a></li><li><a href="#scientist">⚗️ Scientist</a></li></ul></div>
     <div class="site-footer__col"><h5>Site</h5><ul><li><a href="../">Home</a></li><li><a href="../weekend/">Weekend</a></li><li><a href="../games/">Games</a></li><li><a href="../outside/">Outside</a></li></ul></div>
     <div class="site-footer__col"><h5>More</h5><ul><li><a href="../printables/">Printables</a></li><li><a href="../about/">About</a></li><li><a href="../#newsletter">Newsletter</a></li></ul></div>
@@ -223,6 +223,7 @@
 </footer>
 
 <script src="../js/site.js"></script>
+<script src="../js/counts.js"></script>
 <script src="../js/experiments-data.js"></script>
 <script>
 // State
@@ -266,12 +267,12 @@ function applyFilters() {
   filteredIds = [];
   let count = 0;
   cards.forEach(c => {
-    const exp = EXPERIMENTS.find(e => e.id === parseInt(c.dataset.id));
+    const exp = EXPERIMENTS.find(e => String(e.id) === c.dataset.id);
     const ok = (activeTier === 'all' || c.dataset.tier === activeTier)
              && (!activeCat || c.dataset.cat === activeCat)
              && (!query || exp.name.toLowerCase().includes(query) || exp.cat.toLowerCase().includes(query) || exp.why.toLowerCase().includes(query) || exp.materials.toLowerCase().includes(query));
     c.classList.toggle('hidden', !ok);
-    if (ok) { count++; filteredIds.push(parseInt(c.dataset.id)); }
+    if (ok) { count++; filteredIds.push(exp.id); }
   });
   ['beginner','explorer','scientist'].forEach(t => {
     const sec = document.getElementById(t+'-section');
@@ -284,14 +285,14 @@ function applyFilters() {
 document.getElementById('tier-pills').addEventListener('click', e => {
   const btn = e.target.closest('[data-tier]'); if (!btn) return;
   activeTier = btn.dataset.tier;
-  document.querySelectorAll('[data-tier]').forEach(b => { b.className = 'pill'; });
+  document.querySelectorAll('#tier-pills [data-tier]').forEach(b => { b.className = 'pill'; });
   btn.classList.add(activeTier === 'all' ? 'on-all' : 'on-tier-' + activeTier);
   applyFilters();
 });
 document.getElementById('cat-pills').addEventListener('click', e => {
   const btn = e.target.closest('[data-cat]'); if (!btn) return;
   activeCat = activeCat === btn.dataset.cat ? null : btn.dataset.cat;
-  document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('on-cat'));
+  document.querySelectorAll('#cat-pills [data-cat]').forEach(b => b.classList.remove('on-cat'));
   if (activeCat) btn.classList.add('on-cat');
   applyFilters();
 });
@@ -333,8 +334,9 @@ renderAll();
 /* Deep link: /experiments/?id=173 opens that experiment straight away.
    Used by the "Try it for real" links on the Play games. */
 (function(){
-  var id = parseInt(new URLSearchParams(location.search).get('id'), 10);
-  if (id && EXPERIMENTS.some(function(e){ return e.id === id; })) openModal(id);
+  var id = new URLSearchParams(location.search).get('id');
+  var exp = EXPERIMENTS.find(function(e){ return String(e.id) === id; });
+  if (exp) openModal(exp.id);
 })();
 </script>
 </body>
