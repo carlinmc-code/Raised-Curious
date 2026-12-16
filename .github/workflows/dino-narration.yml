@@ -40,6 +40,8 @@ jobs:
           p.on('pageerror',e=>errors.push(String(e)))
           await p.goto('https://dino.raisedcurious.com/#world')
           await p.locator('#worldplay').waitFor()
+          await p.reload()
+          await p.locator('#worldplay').waitFor()
           let pen=p.locator('#pen button'),pets=p.locator('#terrain .animal')
           assert.equal(await pen.count(),24)
           for(let width of [360,390,768,1024]){
