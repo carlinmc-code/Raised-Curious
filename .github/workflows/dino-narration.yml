@@ -18,36 +18,27 @@ jobs:
           import os,json,pathlib,urllib.request
           key=os.getenv('OPENAI_API_KEY')
           if not key: raise SystemExit('OPENAI_API_KEY unavailable')
-          lines={"triceratops":"Triceratops.","stegosaurus":"Stegosaurus.","diplodocus":"Diplodocus.","tyrannosaurus":"Tyrannosaurus.","kentrosaurus":"Kentrosaurus.","amargasaurus":"Amargasaurus.","velociraptor":"Velociraptor.","parasaurolophus":"Parasaurolophus.","spinosaurus":"Spinosaurus.","brachiosaurus":"Brachiosaurus.","ankylosaurus":"Ankylosaurus.","allosaurus":"Allosaurus.","iguanodon":"Iguanodon.","carnotaurus":"Carnotaurus.","giganotosaurus":"Giganotosaurus.","styracosaurus":"Styracosaurus.","pachycephalosaurus":"Pachycephalosaurus.","apatosaurus":"Apatosaurus.","dilophosaurus":"Dilophosaurus.","therizinosaurus":"Therizinosaurus."}
+          lines={"apatosaurus":"Apatosaurus.","styracosaurus":"Styracosaurus."}
           assert sum(len(x) for x in lines.values())*3*30/1000000 < 5
           import concurrent.futures
           def record(voice):
               folder=pathlib.Path('audio',voice)
               folder.mkdir(parents=True)
               for name,line in lines.items():
-                  if (voice,name) not in [('alloy','apatosaurus'),('onyx','apatosaurus'),('alloy','styracosaurus')]:continue
-                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input='…  '+line.rstrip('.')+'!',speed=.76,response_format='mp3')).encode()
-                  req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
-                  import time
-                  for attempt in range(3):
-                      try:
-                          with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
-                          break
-                      except urllib.error.HTTPError as e:
-                          if e.code!=429 or attempt==2: raise
-                          time.sleep(22)
-                  assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
-                  (folder/(name+'.mp3')).write_bytes(audio)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(record,['shimmer','onyx','alloy']))
-          import subprocess,re
-          def check(f):
-              b=f.read_bytes()
-              blank=b[:4]+bytes(380)
-              f.write_bytes(blank*20+b+blank*15)
-              out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=gpt-4o-transcribe','-F','language=en','-F','file=@'+str(f)])
-              t=json.loads(out)['text']
-              if f.stem != re.sub('[^a-z]','',t.lower()):print('CHECK',f.parent.name,f.stem,t)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(check,sorted(pathlib.Path("audio").glob("*/*.mp3"))))
+                  if voice=='shimmer' or (voice=='onyx' and name!='apatosaurus'):continue
+                  for word in (['Uh-pat-oh-saurus.', 'Apatosaurus!', 'A PAT oh SAWR us.'] if name=='apatosaurus' else ['Sty-rack-oh-saurus.', 'Styracosaurus!', 'Sty RACK oh SAWR us.']):
+                      import subprocess,re
+                      data=json.dumps(dict(model='tts-1-hd',voice=voice,input='... '+word,speed=.76,response_format='mp3')).encode()
+                      req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
+                      with urllib.request.urlopen(req,timeout=45) as r: b=r.read()
+                      blank=b[:4]+bytes(380)
+                      f=folder/(name+'.mp3')
+                      f.write_bytes(blank*20+b+blank*15)
+                      out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=gpt-4o-transcribe','-F','language=en','-F','file=@'+str(f)])
+                      t=json.loads(out)['text']
+                      print('CHECK',voice,name,t)
+                      if name==re.sub('[^a-z]','',t.lower()):break
+          for voice in ['onyx','alloy']:record(voice)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
