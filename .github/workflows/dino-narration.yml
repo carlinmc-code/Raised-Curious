@@ -18,10 +18,9 @@ jobs:
           import os,json,pathlib,urllib.request
           key=os.getenv('OPENAI_API_KEY')
           if not key: raise SystemExit('OPENAI_API_KEY unavailable')
-          lines={"wings":"Wings.","feathers":"Feathers.","pterodactylus":"... Pterodactylus.","pterodactylus-facts":"Pterodactylus. This is a pterodactyl. It was a flying reptile and a cousin of dinosaurs. Its wings stretched about one meter across. It ate small animals. Look for a slender snout, a short tail and skin stretched across the wings. It lived in the Late Jurassic. People found its fossils in Germany.","pteranodon":"... Pteranodon.","pteranodon-facts":"Pteranodon. This flying reptile was a cousin of dinosaurs. Its wings could stretch six meters across. It ate fish. Look for a long, toothless beak and a crest pointing backward. It lived in the Late Cretaceous. People found its fossils in Kansas.","quetzalcoatlus":"... Quetzalcoatlus.","quetzalcoatlus-facts":"Quetzalcoatlus. This giant flying reptile was a cousin of dinosaurs. Its wings stretched about ten meters across! It may have eaten small animals. Look for a huge beak, a very long neck and long legs. It lived in the Late Cretaceous. People found its fossils in Texas.","archaeopteryx":"... Archaeopteryx.","archaeopteryx-facts":"Archaeopteryx. This early bird was a dinosaur! It was about half a meter long and ate small animals. Look for feathered wings, little teeth and a long feathered tail. It lived in the Late Jurassic. People found its fossils in Germany."}
+          lines={"wings":"... Wings!"}
           assert sum(len(x) for x in lines.values())*3*30/1000000 < 5
-          import concurrent.futures
-          def record(voice):
+          for voice in ['shimmer']:
               folder=pathlib.Path('audio',voice)
               folder.mkdir(parents=True)
               for name,line in lines.items():
@@ -37,10 +36,8 @@ jobs:
                           time.sleep(22)
                   assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
                   (folder/(name+'.mp3')).write_bytes(audio)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(record,['shimmer','onyx','alloy']))
           import subprocess,re
           for f in sorted(pathlib.Path('audio').glob('*/*.mp3')):
-              if f.stem.endswith('-facts'):continue
               b=f.read_bytes()
               blank=b[:4]+bytes(380)
               f.write_bytes(blank*12+b+blank*8)
