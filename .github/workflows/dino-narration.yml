@@ -3,21 +3,14 @@ on:
   push:
     branches: [dino/narration-dec16]
     paths: [.github/workflows/dino-narration.yml]
-permissions:
-  actions: read
+permissions: {}
 jobs:
   record:
     if: github.actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dino20
-          path: audio
-          run-id: 49927686504
-          github-token: ${{ github.token }}
-      - name: Check full name sequences
+      - name: Record fixed Dino scripts
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -26,14 +19,37 @@ jobs:
           key=os.getenv('OPENAI_API_KEY')
           if not key: raise SystemExit('OPENAI_API_KEY unavailable')
           lines={"triceratops":"Triceratops.","stegosaurus":"Stegosaurus.","diplodocus":"Diplodocus.","tyrannosaurus":"Tyrannosaurus.","kentrosaurus":"Kentrosaurus.","amargasaurus":"Amargasaurus.","velociraptor":"Velociraptor.","parasaurolophus":"Parasaurolophus.","spinosaurus":"Spinosaurus.","brachiosaurus":"Brachiosaurus.","ankylosaurus":"Ankylosaurus.","allosaurus":"Allosaurus.","iguanodon":"Iguanodon.","carnotaurus":"Carnotaurus.","giganotosaurus":"Giganotosaurus.","styracosaurus":"Styracosaurus.","pachycephalosaurus":"Pachycephalosaurus.","apatosaurus":"Apatosaurus.","dilophosaurus":"Dilophosaurus.","therizinosaurus":"Therizinosaurus."}
-          import subprocess
-          for v in ['alloy','onyx','shimmer']:
-              buf=b''
-              for name in lines:
-                  b=pathlib.Path('audio',v,name+'.mp3').read_bytes()
-                  blank=b[:4]+bytes(380)
-                  buf+=blank*20+b+blank*12
-              pathlib.Path('sequence.mp3').write_bytes(buf)
-              out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=gpt-4o-transcribe','-F','language=en','-F','file=@sequence.mp3'])
-              print('CHECK',v,json.loads(out)['text'])
+          assert sum(len(x) for x in lines.values())*3*30/1000000 < 5
+          import concurrent.futures
+          def record(voice):
+              folder=pathlib.Path('audio',voice)
+              folder.mkdir(parents=True)
+              for name,line in lines.items():
+                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input='... '+line,speed=.76,response_format='mp3')).encode()
+                  req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
+                  import time
+                  for attempt in range(3):
+                      try:
+                          with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
+                          break
+                      except urllib.error.HTTPError as e:
+                          if e.code!=429 or attempt==2: raise
+                          time.sleep(22)
+                  assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
+                  (folder/(name+'.mp3')).write_bytes(audio)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(record,['shimmer','onyx','alloy']))
+          import subprocess,re
+          def check(f):
+              b=f.read_bytes()
+              blank=b[:4]+bytes(380)
+              f.write_bytes(blank*20+b+blank*15)
+              out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=gpt-4o-transcribe','-F','language=en','-F','file=@'+str(f)])
+              t=json.loads(out)['text']
+              if f.stem != re.sub('[^a-z]','',t.lower()):print('CHECK',f.parent.name,f.stem,t)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(check,sorted(pathlib.Path("audio").glob("*/*.mp3"))))
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated
+          path: audio/
