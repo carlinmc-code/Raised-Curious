@@ -18,33 +18,23 @@ jobs:
           import os,json,pathlib,urllib.request
           key=os.getenv('OPENAI_API_KEY')
           if not key: raise SystemExit('OPENAI_API_KEY unavailable')
-          lines={"armor":"Bumpy armor.","sail":"Tall sail.","dome":"Round head.","claws":"Long claws.","europe":"Fossils found in Europe.","triceratops":"Meet the dinosaur, Triceratops.","stegosaurus":"Meet the dinosaur, Stegosaurus.","diplodocus":"Meet the dinosaur, Diplodocus.","tyrannosaurus":"Meet the dinosaur, Tyrannosaurus.","kentrosaurus":"Meet the dinosaur, Kentrosaurus.","amargasaurus":"Meet the dinosaur, Amargasaurus.","velociraptor":"Meet the dinosaur, Velociraptor.","parasaurolophus":"Meet the dinosaur, Parasaurolophus.","spinosaurus":"Meet the dinosaur, Spinosaurus.","brachiosaurus":"Meet the dinosaur, Brachiosaurus.","ankylosaurus":"Meet the dinosaur, Ankylosaurus.","allosaurus":"Meet the dinosaur, Allosaurus.","iguanodon":"Meet the dinosaur, Iguanodon.","carnotaurus":"Meet the dinosaur, Carnotaurus.","giganotosaurus":"Meet the dinosaur, Giganotosaurus.","styracosaurus":"Meet the dinosaur, Styracosaurus.","pachycephalosaurus":"Meet the dinosaur, Pachycephalosaurus.","apatosaurus":"Meet the dinosaur, Apatosaurus.","dilophosaurus":"Meet the dinosaur, Dilophosaurus.","therizinosaurus":"Meet the dinosaur, Therizinosaurus.","spinosaurus-facts":"Spinosaurus. Look for a tall sail and long narrow jaws. It ate fish and other animals. It grew about 14 meters long and lived in the Late Cretaceous. People found its fossils in Egypt.","brachiosaurus-facts":"Brachiosaurus. Look for tall shoulders and a neck reaching high. It ate plants. It grew about 22 meters long and lived in the Late Jurassic. People found its fossils in the United States.","ankylosaurus-facts":"Ankylosaurus. Look for bony armor and a club at the end of the tail. It ate plants. It grew about 8 meters long and lived in the Late Cretaceous. People found its fossils in the United States.","allosaurus-facts":"Allosaurus. Look for little ridges over the eyes and three fingers on each hand. It ate other animals. It grew about 9.7 meters long and lived in the Late Jurassic. People found its fossils in the United States.","iguanodon-facts":"Iguanodon. Look for a broad beak and a spike on each thumb. It ate plants. It grew about 10 meters long and lived in the Early Cretaceous. People found its fossils in Belgium.","carnotaurus-facts":"Carnotaurus. Look for two horns above the eyes and tiny arms. It ate other animals. It grew about 8 meters long and lived in the Late Cretaceous. People found its fossils in Argentina.","giganotosaurus-facts":"Giganotosaurus. Look for a huge head and a long, strong tail. It ate other animals. It grew about 13 meters long and lived in the Late Cretaceous. People found its fossils in Argentina.","styracosaurus-facts":"Styracosaurus. Look for a nose horn and long spikes around the frill. It ate plants. It grew about 5.5 meters long and lived in the Late Cretaceous. People found its fossils in Canada.","pachycephalosaurus-facts":"Pachycephalosaurus. Look for a round, thick dome on top of the head. It probably ate plants. It grew about 3 meters long and lived in the Late Cretaceous. People found its fossils in the United States.","apatosaurus-facts":"Apatosaurus. Look for a thick neck, sturdy legs and a long tail. It ate plants. It grew about 21 meters long and lived in the Late Jurassic. People found its fossils in the United States.","dilophosaurus-facts":"Dilophosaurus. Look for two thin crests along the top of the head. It ate other animals. It grew about 7 meters long and lived in the Early Jurassic. People found its fossils in the United States.","therizinosaurus-facts":"Therizinosaurus. Look for long curved claws and a big round belly. It probably ate plants. It grew about 10 meters long and lived in the Late Cretaceous. People found its fossils in Mongolia."}
-          assert sum(len(x) for x in lines.values())*3*30/1000000 < 5
+          import subprocess,re
           for voice in ['shimmer','onyx','alloy']:
               folder=pathlib.Path('audio',voice)
               folder.mkdir(parents=True)
-              for name,line in lines.items():
-                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input=line,speed=.88 if name.endswith('-facts') else .76,response_format='mp3')).encode()
-                  req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
-                  import time
-                  for attempt in range(3):
-                      try:
-                          with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
-                          break
-                      except urllib.error.HTTPError as e:
-                          if e.code!=429 or attempt==2: raise
-                          time.sleep(22)
-                  assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
-                  (folder/(name+'.mp3')).write_bytes(audio)
-          import subprocess,re
-          for f in sorted(pathlib.Path('audio').glob('*/*.mp3')):
-              if not lines[f.stem].startswith('Meet the dinosaur'): continue
-              out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=whisper-1','-F','language=en','-F','file=@'+str(f)])
-              t=json.loads(out)['text']
-              if f.stem not in re.sub('[^a-z]','',t.lower()):print('CHECK',f.parent.name,f.stem,t)
+              for name in (['Amargasaurus','Therizinosaurus'] if voice=='alloy' else ['Amargasaurus']):
+                  for prefix in ['Can you say ', 'This dinosaur is called ', 'Here comes ']:
+                      data=json.dumps(dict(model='tts-1-hd',voice=voice,input=prefix+name+'?',speed=.78,response_format='mp3')).encode()
+                      req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
+                      with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
+                      f=folder/(name.lower()+'.mp3')
+                      f.write_bytes(audio)
+                      out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=whisper-1','-F','language=en','-F','file=@'+str(f)])
+                      t=json.loads(out)['text']
+                      print('CHECK',voice,name,t)
+                      if name.lower() in re.sub('[^a-z]','',t.lower()):break
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: dino20
+          name: retakes
           path: audio/
