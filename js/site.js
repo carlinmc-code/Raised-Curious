@@ -11,7 +11,7 @@
   const path = window.location.pathname;
   document.querySelectorAll('.site-nav__links a').forEach(a => {
     const href = a.getAttribute('href');
-    if (href && path.includes(href) && href !== '/') {
+    if (href && path === new URL(href, location.href).pathname && href !== '/') {
       a.classList.add('active');
     }
   });
@@ -22,6 +22,8 @@
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
         entry.target.style.animationPlayState = 'running';
         observer.unobserve(entry.target);
       }
@@ -47,20 +49,3 @@
   }, 100);
 })();
 
-// ── NEWSLETTER FORM ───────────────────────────────────────────────
-(function() {
-  const form = document.querySelector('.newsletter-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = form.querySelector('input[type="email"]');
-    const btn = form.querySelector('button');
-    if (input && btn) {
-      btn.textContent = '✓ You\'re in!';
-      btn.style.background = '#C9922A';
-      input.value = '';
-      input.disabled = true;
-      btn.disabled = true;
-    }
-  });
-})();
