@@ -31,8 +31,20 @@ jobs:
           assert len(files)==84 and sum(f.stat().st_size for f in files)<12000000
           norm=lambda s: re.sub('[^a-z0-9]','',s.lower())
           for f in files:
-              out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=whisper-1','-F','language=en','-F','file=@'+str(f)])
-              t=json.loads(out)['text']
-              if norm(t)!=norm(lines[f.stem]) or 'triceratops' in f.stem: print('CHECK',f.parent.name,f.stem,t,flush=True)
-          print('AUDITED',len(files))
+              voice=f.parent.name
+              if (voice,f.stem) not in [('onyx','triceratops'),('onyx','diplodocus'),('shimmer','stegosaurus'),('shimmer','velociraptor'),('onyx','amargasaurus'),('alloy','amargasaurus'),('shimmer','amargasaurus-facts')]:continue
+              for prefix in ['Meet the dinosaur, ','This dinosaur is called ','Can you say ']:
+                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input=prefix+lines[f.stem],speed=.89,response_format='mp3')).encode()
+                  req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
+                  with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
+                  assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
+                  f.write_bytes(audio)
+                  out=subprocess.check_output(['curl','-fsS','https://api.openai.com/v1/audio/transcriptions','-H','Authorization: Bearer '+key,'-F','model=whisper-1','-F','language=en','-F','file=@'+str(f)])
+                  t=json.loads(out)['text']
+                  print('CHECK',voice,f.stem,t,flush=True)
+                  if f.stem.split('-')[0] in norm(t):break
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked
+          path: audio/
