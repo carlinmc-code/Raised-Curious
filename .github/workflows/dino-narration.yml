@@ -18,19 +18,6 @@ jobs:
           import os,json,pathlib,urllib.request
           key=os.getenv('OPENAI_API_KEY')
           if not key: raise SystemExit('OPENAI_API_KEY unavailable')
-          lines={"intro":"Grab your dinosaur toy. What do you see? Tap a picture that looks like your toy, then explore your matches.","test":"Hello, explorer! Let’s find a Triceratops together.","triceratops":"Triceratops.","triceratops-facts":"Triceratops! Look for three horns and a big neck frill. Can you count the horns? One, two, three! It ate plants and grew about 9 meters long. It lived in the Late Cretaceous. People found its fossils in the United States and Canada.","stegosaurus":"Stegosaurus.","stegosaurus-facts":"Stegosaurus! Look for tall back plates and four tail spikes. Can you trace those plates with your finger? It ate plants and grew about 9 meters long. It lived in the Late Jurassic. People found its fossils in the United States.","diplodocus":"Diplodocus.","diplodocus-facts":"Diplodocus! Look for a very long neck and a whip-like tail. Which is longer, the neck or the tail? It ate plants and grew about 26 meters long. It lived in the Late Jurassic. People found its fossils in the United States.","tyrannosaurus":"Tyrannosaurus.","tyrannosaurus-facts":"Tyrannosaurus! Look for a big head, two strong legs, and tiny two-fingered arms. Can you tuck your elbows in and make tiny arms? It ate other animals and grew about 12 meters long. It lived in the Late Cretaceous. People found its fossils in the United States and Canada.","kentrosaurus":"Kentrosaurus.","kentrosaurus-facts":"Kentrosaurus! Look for small front plates and long spikes toward the tail. Where do the plates turn into spikes? It ate plants and grew about 5 meters long. It lived in the Late Jurassic. People found its fossils in Tanzania.","amargasaurus":"Amargasaurus.","amargasaurus-facts":"Amargasaurus! Look for a long neck with two rows of tall spines. Can you spot the spines along its neck? It ate plants and grew about 12 meters long. It lived in the Early Cretaceous. People found its fossils in Argentina.","velociraptor":"Velociraptor.","velociraptor-facts":"Velociraptor! Look for feathers, a long tail, and a curved claw on each foot. Can you find the curved claw? It ate other animals and grew about 1.8 meters long. It lived in the Late Cretaceous. People found its fossils in Mongolia.","parasaurolophus":"Parasaurolophus.","parasaurolophus-facts":"Parasaurolophus! Look for a long crest sweeping back from the head. It could walk on two or four legs. Which way does the crest point? It ate plants and grew about 9 meters long. It lived in the Late Cretaceous. People found its fossils in the United States and Canada.","horns":"Horns.","back-plates":"Back plates.","long-neck":"Long neck.","head-crest":"Head crest.","two-legs":"Two legs.","four-legs":"Four legs.","north-america":"Fossils found in North America.","south-america":"Fossils found in South America.","africa":"Fossils found in Africa.","asia":"Fossils found in Asia."}
-          assert sum(len(x) for x in lines.values())*3*30/1000000 < 5
-          for voice in ['shimmer','onyx','alloy']:
-              folder=pathlib.Path('audio',voice)
-              folder.mkdir(parents=True)
-              for name,line in lines.items():
-                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input=line,speed=.94,response_format='mp3')).encode()
-                  req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
-                  with urllib.request.urlopen(req,timeout=45) as r: audio=r.read()
-                  assert len(audio)>1000 and (audio.startswith(b'ID3') or audio[0]==255)
-                  (folder/(name+'.mp3')).write_bytes(audio)
+          req=urllib.request.Request('https://api.openai.com/v1/models/tts-1-hd',headers={'Authorization':'Bearer '+key})
+          with urllib.request.urlopen(req,timeout=20) as r: assert json.load(r)['id']=='tts-1-hd'
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dino-voices
-          path: audio/
