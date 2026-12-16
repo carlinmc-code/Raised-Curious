@@ -67,7 +67,8 @@ jobs:
           await p.mouse.move(box.x+box.width/2-50,box.y+box.height/2+35,{steps:5})
           await p.mouse.up()
           assert.notEqual(x,await position())
-          for(let b of await p.locator('#places button').all()){await b.click();assert.equal(await b.getAttribute('aria-pressed'),'true')}
+          assert.equal(await p.locator('#habitatList button').count(),3)
+          for(let b of await p.locator('#habitatList button').all()){await b.click();assert.equal(await b.getAttribute('aria-pressed'),'true')}
           await p.locator('#undoD').click()
           assert.equal(await pets.count(),1)
           await pen.last().click()
@@ -75,6 +76,8 @@ jobs:
           await p.locator('#freeze').click()
           await p.locator('#clearD').click()
           assert.equal(await pets.count(),0)
+          await p.locator('[data-tab=map]').click()
+          await p.locator('#places button').first().click()
           await p.locator('[data-tab=find]').click()
           assert.deepEqual(errors,[])
           console.log('WORLD OK')
