@@ -25,7 +25,8 @@ jobs:
               folder=pathlib.Path('audio',voice)
               folder.mkdir(parents=True)
               for name,line in lines.items():
-                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input='... '+line,speed=.76,response_format='mp3')).encode()
+                  if (voice,name) not in [('alloy','apatosaurus'),('onyx','apatosaurus'),('alloy','styracosaurus')]:continue
+                  data=json.dumps(dict(model='tts-1-hd',voice=voice,input='…  '+line.rstrip('.')+'!',speed=.76,response_format='mp3')).encode()
                   req=urllib.request.Request('https://api.openai.com/v1/audio/speech',data,{'Content-Type':'application/json','Authorization':'Bearer '+key})
                   import time
                   for attempt in range(3):
