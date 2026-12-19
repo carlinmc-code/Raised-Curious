@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "project": "Santa's Workshop — Raised Curious",
+  "license": "Only original or commercially cleared voice and effect recordings. Never copy a specific performer or character recording.",
+  "delivery": {
+    "format": "MP3, mono, 44.1 or 48 kHz",
+    "loudness": "Voice clips consistent around -18 LUFS integrated (short clip perceptual match); peaks below -2 dBTP; effects quieter than speech; trim excessive dead air, retain natural tails.",
+    "fileNaming": "Use exact filenames and manifest keys below; keep files first-party hosted as static assets."
+  },
+  "roles": {
+    "santa": {
+      "voice": "Older male, warm and deep, full-bodied theatrical bass-baritone.",
+      "direction": "Kind grandfatherly storyteller; round vowels; real belly laugh, hearty but gentle; never a sinister growl. Relaxed, warmly delighted. Sound like a live performer at a Christmas festival."
+    },
+    "mrs": {
+      "voice": "Older female, warm alto/mezzo, affectionate and cozy.",
+      "direction": "Friendly grandmotherly warmth; smile in the voice, gentle chuckle, playful kitchen energy. Clear and conversational."
+    },
+    "elf": {
+      "voice": "Youthful adult, lively mid-to-high register, clear American English.",
+      "direction": "Bouncy, quick, enthusiastic toy-maker, mischievous and playful, but never shrill or artificially sped up."
+    },
+    "reindeer": {
+      "voice": "Youthful adult male, curious and sunny, light expressive tenor.",
+      "direction": "Friendly animated reindeer mascot. Excited and a little goofy, with an easy natural laugh. Do not use realistic animal growls for words."
+    },
+    "snow": {
+      "voice": "Gentle adult male, soft rounded tenor/baritone.",
+      "direction": "Friendly snowman, cozy and whimsical; playful shiver, clear warm smile, gentle pace."
+    },
+    "guide": {
+      "voice": "Warm adult female storyteller, conversational mezzo.",
+      "direction": "Calm, encouraging preschool teacher; speak slowly enough for young children, but naturally, without over-enunciating."
+    }
+  },
+  "lines": [
+    {
+      "id": "guide-dress",
+      "role": "guide",
+      "script": "Pick a friend and try on funny clothes. Tap your friend to make them giggle!",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-dress.mp3"
+    },
+    {
+      "id": "guide-pack",
+      "role": "elf",
+      "script": "Tap or drag each present into Santa’s sack. Then launch the sleigh!",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-pack.mp3"
+    },
+    {
+      "id": "guide-tree",
+      "role": "elf",
+      "script": "Choose a decoration, then tap the tree to place it.",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-tree.mp3"
+    },
+    {
+      "id": "guide-cookie",
+      "role": "mrs",
+      "script": "Choose a topping and tap your cookie to decorate it.",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-cookie.mp3"
+    },
+    {
+      "id": "guide-snowman",
+      "role": "snow",
+      "script": "Choose hats, noses and scarves for your snow friend.",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-snowman.mp3"
+    },
+    {
+      "id": "guide-memory",
+      "role": "guide",
+      "script": "Turn over two cards. Try to find two that are the same.",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-memory.mp3"
+    },
+    {
+      "id": "guide-music",
+      "role": "reindeer",
+      "script": "Tap the colorful bells to make your own music.",
+      "direction": "Natural inviting guide; listenable in one breath.",
+      "filename": "guide-music.mp3"
+    },
+    {
+      "id": "santa-play-1",
+      "role": "santa",
+      "script": "Ho, ho, ho! Merry Christmas!",
+      "direction": "Genuine big belly laugh preceding Merry Christmas.",
+      "filename": "santa-play-1.mp3"
+    },
+    {
+      "id": "santa-play-2",
+      "role": "santa",
+      "script": "Ho, ho, ho! That tickles!",
+      "direction": "Warm playful reaction.",
+      "filename": "santa-play-2.mp3"
+    },
+    {
+      "id": "santa-play-3",
+      "role": "santa",
+      "script": "My goodness, what a silly outfit!",
+      "direction": "Warm playful reaction.",
+      "filename": "santa-play-3.mp3"
+    },
+    {
+      "id": "mrs-play-1",
+      "role": "mrs",
+      "script": "Oh, my! Time for Christmas cookies!",
+      "direction": "Warm playful reaction.",
+      "filename": "mrs-play-1.mp3"
+    },
+    {
+      "id": "mrs-play-2",
+      "role": "mrs",
+      "script": "Oh, you make me giggle!",
+      "direction": "Warm playful reaction.",
+      "filename": "mrs-play-2.mp3"
+    },
+    {
+      "id": "mrs-play-3",
+      "role": "mrs",
+      "script": "Well, isn't that a lovely outfit!",
+      "direction": "Warm playful reaction.",
+      "filename": "mrs-play-3.mp3"
+    },
+    {
+      "id": "reindeer-play-1",
+      "role": "reindeer",
+      "script": "Jingle, jingle! I'm ready to fly!",
+      "direction": "Warm playful reaction.",
+      "filename": "reindeer-play-1.mp3"
+    },
+    {
+      "id": "reindeer-play-2",
+      "role": "reindeer",
+      "script": "Oh! That tickles my antlers!",
+      "direction": "Warm playful reaction.",
+      "filename": "reindeer-play-2.mp3"
+    },
+    {
+      "id": "reindeer-play-3",
+      "role": "reindeer",
+      "script": "Look at me! I'm a fashionable reindeer!",
+      "direction": "Warm playful reaction.",
+      "filename": "reindeer-play-3.mp3"
+    },
+    {
+      "id": "elf-play-1",
+      "role": "elf",
+      "script": "Hee, hee! That tickles!",
+      "direction": "Warm playful reaction.",
+      "filename": "elf-play-1.mp3"
+    },
+    {
+      "id": "elf-play-2",
+      "role": "elf",
+      "script": "Oh, look! I've got the sillies!",
+      "direction": "Warm playful reaction.",
+      "filename": "elf-play-2.mp3"
+    },
+    {
+      "id": "elf-play-3",
+      "role": "elf",
+      "script": "I'm the best-dressed elf at the North Pole!",
+      "direction": "Warm playful reaction.",
+      "filename": "elf-play-3.mp3"
+    },
+    {
+      "id": "snow-play-1",
+      "role": "snow",
+      "script": "Brrr! Happy holidays!",
+      "direction": "Warm playful reaction.",
+      "filename": "snow-play-1.mp3"
+    },
+    {
+      "id": "snow-play-2",
+      "role": "snow",
+      "script": "Oh, snowflakes! That tickles!",
+      "direction": "Warm playful reaction.",
+      "filename": "snow-play-2.mp3"
+    },
+    {
+      "id": "snow-play-3",
+      "role": "snow",
+      "script": "Now that's a very cool outfit!",
+      "direction": "Warm playful reaction.",
+      "filename": "snow-play-3.mp3"
+    },
+    {
+      "id": "santa-hello",
+      "role": "santa",
+      "script": "Hello there, little helper! I'm Santa Claus!",
+      "direction": "Bright friendly introduction.",
+      "filename": "santa-hello.mp3"
+    },
+    {
+      "id": "mrs-hello",
+      "role": "mrs",
+      "script": "Hello, dear! I'm Mrs. Claus.",
+      "direction": "Bright friendly introduction.",
+      "filename": "mrs-hello.mp3"
+    },
+    {
+      "id": "reindeer-hello",
+      "role": "reindeer",
+      "script": "Hi! I'm one of Santa's reindeer.",
+      "direction": "Bright friendly introduction.",
+      "filename": "reindeer-hello.mp3"
+    },
+    {
+      "id": "elf-hello",
+      "role": "elf",
+      "script": "Hello! I'm Santa's little helper!",
+      "direction": "Bright friendly introduction.",
+      "filename": "elf-hello.mp3"
+    },
+    {
+      "id": "snow-hello",
+      "role": "snow",
+      "script": "Hello there! I'm your snow friend!",
+      "direction": "Bright friendly introduction.",
+      "filename": "snow-hello.mp3"
+    },
+    {
+      "id": "pack-count-1",
+      "role": "elf",
+      "script": "One!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-1.mp3"
+    },
+    {
+      "id": "pack-count-2",
+      "role": "elf",
+      "script": "Two!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-2.mp3"
+    },
+    {
+      "id": "pack-count-3",
+      "role": "elf",
+      "script": "Three!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-3.mp3"
+    },
+    {
+      "id": "pack-count-4",
+      "role": "elf",
+      "script": "Four!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-4.mp3"
+    },
+    {
+      "id": "pack-count-5",
+      "role": "elf",
+      "script": "Five!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-5.mp3"
+    },
+    {
+      "id": "pack-count-6",
+      "role": "elf",
+      "script": "Six!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-6.mp3"
+    },
+    {
+      "id": "pack-count-7",
+      "role": "elf",
+      "script": "Seven!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-7.mp3"
+    },
+    {
+      "id": "pack-count-8",
+      "role": "elf",
+      "script": "Eight!",
+      "direction": "Short, cheerful count, consistent intensity and timing.",
+      "filename": "pack-count-8.mp3"
+    },
+    {
+      "id": "pack-full",
+      "role": "elf",
+      "script": "Nine! All the presents are packed! Let's load the sleigh!",
+      "direction": "",
+      "filename": "pack-full.mp3"
+    },
+    {
+      "id": "pack-ready",
+      "role": "santa",
+      "script": "All aboard! Ready for takeoff?",
+      "direction": "",
+      "filename": "pack-ready.mp3"
+    },
+    {
+      "id": "pack-launch",
+      "role": "santa",
+      "script": "Ho, ho, ho! Merry Christmas! Away we go!",
+      "direction": "",
+      "filename": "pack-launch.mp3"
+    },
+    {
+      "id": "ornament-0",
+      "role": "elf",
+      "script": "Red!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-0.mp3"
+    },
+    {
+      "id": "ornament-1",
+      "role": "elf",
+      "script": "Gold!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-1.mp3"
+    },
+    {
+      "id": "ornament-2",
+      "role": "elf",
+      "script": "Blue!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-2.mp3"
+    },
+    {
+      "id": "ornament-3",
+      "role": "elf",
+      "script": "Purple!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-3.mp3"
+    },
+    {
+      "id": "ornament-4",
+      "role": "elf",
+      "script": "Star!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-4.mp3"
+    },
+    {
+      "id": "ornament-5",
+      "role": "elf",
+      "script": "Candy cane!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-5.mp3"
+    },
+    {
+      "id": "ornament-6",
+      "role": "elf",
+      "script": "Bow!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-6.mp3"
+    },
+    {
+      "id": "ornament-7",
+      "role": "elf",
+      "script": "Light!",
+      "direction": "Quick clear word.",
+      "filename": "ornament-7.mp3"
+    },
+    {
+      "id": "cookie-thanks",
+      "role": "santa",
+      "script": "Ho, ho, ho! Delicious! Thank you, little baker!",
+      "direction": "",
+      "filename": "cookie-thanks.mp3"
+    },
+    {
+      "id": "snow-storm",
+      "role": "snow",
+      "script": "Brrr! Let it snow!",
+      "direction": "",
+      "filename": "snow-storm.mp3"
+    },
+    {
+      "id": "memory-complete",
+      "role": "guide",
+      "script": "You found every pair! Wonderful job!",
+      "direction": "",
+      "filename": "memory-complete.mp3"
+    }
+  ],
+  "effects": [
+    {
+      "id": "ui-tap",
+      "duration": 0.3,
+      "prompt": "Single soft satisfying wooden toy click, close-miked, warm rounded transient, short decay, no music, no voice; safe gentle volume."
+    },
+    {
+      "id": "cloth-swish",
+      "duration": 0.6,
+      "prompt": "Light fluffy fabric swish, as a small costume is put on, gentle playful cloth rustle with a tiny button click, isolated dry recording, no music or voice."
+    },
+    {
+      "id": "gift-pack",
+      "duration": 0.8,
+      "prompt": "A small paper-wrapped Christmas present slides gently, paper rustles, lands with a soft padded thump in a burlap sack. Close-miked, not loud, one action. No voice or background music."
+    },
+    {
+      "id": "sack-close",
+      "duration": 0.8,
+      "prompt": "Burlap drawstring sack closing and soft rope cinch, with gentle cloth rustle and final light knot sound, no voices or music."
+    },
+    {
+      "id": "sleigh-launch",
+      "duration": 3.2,
+      "prompt": "A cheerful cluster of real brass sleigh bells jangling as a magical sleigh takes flight; subtly accelerating, soft airy whoosh fading into the distance. No music, no voice, no harsh highs."
+    },
+    {
+      "id": "ornament-clink",
+      "duration": 0.6,
+      "prompt": "One small Christmas glass ornament clink with tiny bright resonant bell-like ring, isolated, delicate, not breaking, no background."
+    },
+    {
+      "id": "cookie-topping",
+      "duration": 0.4,
+      "prompt": "Tiny soft sugar sprinkles dropping onto icing, light tactile patter, pastry kitchen foley, isolated, no voice."
+    },
+    {
+      "id": "cookie-crunch",
+      "duration": 0.7,
+      "prompt": "One gentle happy bite of a crisp Christmas cookie, softly crunchy, clean food foley without chewing or vocal sounds."
+    },
+    {
+      "id": "snow-magic",
+      "duration": 1.8,
+      "prompt": "Soft airy snowfall magic with delicate celesta-like glass chime shimmer, gentle twinkling sparkles, fade naturally, no melody or voice."
+    },
+    {
+      "id": "card-flip",
+      "duration": 0.3,
+      "prompt": "Single crisp but gentle thick cardboard playing card flip, quiet close-miked table foley, no music."
+    },
+    {
+      "id": "match",
+      "duration": 0.8,
+      "prompt": "Three bright gentle ascending little handbell notes, warm and encouraging, short celebration cue, no harsh synthetic beep, original notes."
+    },
+    {
+      "id": "reward",
+      "duration": 1.3,
+      "prompt": "Warm miniature golden handbells and glockenspiel sparkle, four ascending notes from an original cheerful motif, soft short natural decay, child-friendly, no voice."
+    },
+    {
+      "id": "bell-c4",
+      "duration": 2.5,
+      "prompt": "One single tuned C4 brass handbell struck gently, clear warm pitch, light inharmonic bell partials, natural realistic ringing decay; studio isolated, no other sounds, no music, no voice."
+    }
+  ],
+  "assetManifest": {
+    "version": 1,
+    "voices": {},
+    "effects": {}
+  }
+}
