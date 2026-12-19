@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "project": "Santa's Workshop — Raised Curious",
+  "project": "Santa's Workshop \u2014 Raised Curious",
   "license": "Only original or commercially cleared voice and effect recordings. Never copy a specific performer or character recording.",
   "delivery": {
     "format": "MP3, mono, 44.1 or 48 kHz",
@@ -44,7 +44,7 @@
     {
       "id": "guide-pack",
       "role": "elf",
-      "script": "Tap or drag each present into Santa’s sack. Then launch the sleigh!",
+      "script": "Tap or drag each present into Santa\u2019s sack. Then launch the sleigh!",
       "direction": "Natural inviting guide; listenable in one breath.",
       "filename": "guide-pack.mp3"
     },
@@ -376,6 +376,90 @@
       "script": "You found every pair! Wonderful job!",
       "direction": "",
       "filename": "memory-complete.mp3"
+    },
+    {
+      "id": "guide-flight",
+      "role": "reindeer",
+      "script": "Hi! I'm Spark! Feed me a carrot, pick my scarf, and let's fly!",
+      "direction": "[cheerfully, excited]",
+      "filename": "guide-flight.mp3"
+    },
+    {
+      "id": "flight-carrot",
+      "role": "reindeer",
+      "script": "Mmm! That carrot was delicious!",
+      "direction": "[happy, playful]",
+      "filename": "flight-carrot.mp3"
+    },
+    {
+      "id": "flight-ready",
+      "role": "santa",
+      "script": "Ho, ho, ho! Spark, lead the way!",
+      "direction": "[jolly, joyful]",
+      "filename": "flight-ready.mp3"
+    },
+    {
+      "id": "flight-glow",
+      "role": "reindeer",
+      "script": "Look! My nose lights up the sky!",
+      "direction": "[delighted]",
+      "filename": "flight-glow.mp3"
+    },
+    {
+      "id": "flight-star",
+      "role": "reindeer",
+      "script": "You found a magic star!",
+      "direction": "[excited]",
+      "filename": "flight-star.mp3"
+    },
+    {
+      "id": "flight-rescue",
+      "role": "reindeer",
+      "script": "Great catch! We saved a present!",
+      "direction": "[enthusiastically]",
+      "filename": "flight-rescue.mp3"
+    },
+    {
+      "id": "flight-delivery",
+      "role": "santa",
+      "script": "Time to deliver presents! Fly over each glowing house and tap the chimney.",
+      "direction": "[warmly, encouraging]",
+      "filename": "flight-delivery.mp3"
+    },
+    {
+      "id": "flight-gift",
+      "role": "santa",
+      "script": "Special delivery! Ho, ho, ho!",
+      "direction": "[jolly]",
+      "filename": "flight-gift.mp3"
+    },
+    {
+      "id": "flight-finish",
+      "role": "santa",
+      "script": "You saved Christmas! Wonderful flying, little helper!",
+      "direction": "[warmly, joyfully]",
+      "filename": "flight-finish.mp3"
+    },
+    {
+      "id": "flight-route",
+      "role": "reindeer",
+      "script": "Drag me through the sky, or use the arrow buttons. Tap my glowing nose to find magic stars!",
+      "direction": "[bright, encouraging]",
+      "filename": "flight-route.mp3"
+    },
+    {
+      "id": "flight-cloud",
+      "role": "reindeer",
+      "script": "A snowy cloud! Let's fly around it.",
+      "direction": "[gently, playfully]",
+      "filename": "flight-cloud.mp3"
+    },
+    {
+      "id": "flight-wardrobe",
+      "role": "reindeer",
+      "script": "Oh, I love it! Let's go!",
+      "direction": "[cheerfully]",
+      "filename": "flight-wardrobe.mp3"
     }
   ],
   "effects": [
@@ -443,6 +527,46 @@
       "id": "bell-c4",
       "duration": 2.5,
       "prompt": "One single tuned C4 brass handbell struck gently, clear warm pitch, light inharmonic bell partials, natural realistic ringing decay; studio isolated, no other sounds, no music, no voice."
+    },
+    {
+      "id": "flight-carrot-bite",
+      "duration": 1,
+      "prompt": "One little joyful crunchy carrot bite, vegetable snap and soft chew, close-up dry Foley; no mouth vocalization, music or background."
+    },
+    {
+      "id": "flight-nose-light",
+      "duration": 1.3,
+      "prompt": "Soft magical sparkle of tiny glass chimes rising and glowing, gentle warm Christmas magic, isolated, no voice or music."
+    },
+    {
+      "id": "flight-whoosh",
+      "duration": 2.5,
+      "prompt": "Gentle airy whoosh and three little real brass sleigh bells, starts quiet, builds briefly and fades as a flying sleigh takes off, no voices or music."
+    },
+    {
+      "id": "flight-star-chime",
+      "duration": 0.8,
+      "prompt": "Two delicate bright bell notes with soft twinkling decay, a friendly reward for collecting one magic star, not electronic or harsh."
+    },
+    {
+      "id": "flight-gift-catch",
+      "duration": 0.7,
+      "prompt": "Small soft gift wrapped in paper caught in a padded mitten; light paper rustle, gentle pop and thump, cheerful, no voice."
+    },
+    {
+      "id": "flight-chimney-drop",
+      "duration": 1.2,
+      "prompt": "Soft falling wrapped Christmas present whooshes down chimney, comes to rest with soft padded thud and tiny jingling bell. Not loud, no voice."
+    },
+    {
+      "id": "flight-cloud-puff",
+      "duration": 0.8,
+      "prompt": "A gentle airy snowy puff, soft fluffy wind as flying through a small snow cloud; reassuring, no impact or scary sound."
+    },
+    {
+      "id": "flight-finale",
+      "duration": 2.5,
+      "prompt": "Happy original little orchestral glockenspiel and warm cluster of handbells as snow sparkles, short five-note ascending celebration, gentle decay, no voice, no existing music melody."
     }
   ],
   "assetManifest": {

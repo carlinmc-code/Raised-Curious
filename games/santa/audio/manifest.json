@@ -49,7 +49,19 @@
     "ornament-7": "/audio/ornament-7.mp3",
     "cookie-thanks": "/audio/cookie-thanks.mp3",
     "snow-storm": "/audio/snow-storm.mp3",
-    "memory-complete": "/audio/memory-complete.mp3"
+    "memory-complete": "/audio/memory-complete.mp3",
+    "guide-flight": "/audio/guide-flight.mp3",
+    "flight-carrot": "/audio/flight-carrot.mp3",
+    "flight-ready": "/audio/flight-ready.mp3",
+    "flight-glow": "/audio/flight-glow.mp3",
+    "flight-star": "/audio/flight-star.mp3",
+    "flight-rescue": "/audio/flight-rescue.mp3",
+    "flight-delivery": "/audio/flight-delivery.mp3",
+    "flight-gift": "/audio/flight-gift.mp3",
+    "flight-finish": "/audio/flight-finish.mp3",
+    "flight-route": "/audio/flight-route.mp3",
+    "flight-cloud": "/audio/flight-cloud.mp3",
+    "flight-wardrobe": "/audio/flight-wardrobe.mp3"
   },
   "effects": {
     "ui-tap": "/audio/ui-tap.mp3",
@@ -64,6 +76,14 @@
     "card-flip": "/audio/card-flip.mp3",
     "match": "/audio/match.mp3",
     "reward": "/audio/reward.mp3",
-    "bell-c4": "/audio/bell-c4.mp3"
+    "bell-c4": "/audio/bell-c4.mp3",
+    "flight-carrot-bite": "/audio/flight-carrot-bite.mp3",
+    "flight-nose-light": "/audio/flight-nose-light.mp3",
+    "flight-whoosh": "/audio/flight-whoosh.mp3",
+    "flight-star-chime": "/audio/flight-star-chime.mp3",
+    "flight-gift-catch": "/audio/flight-gift-catch.mp3",
+    "flight-chimney-drop": "/audio/flight-chimney-drop.mp3",
+    "flight-cloud-puff": "/audio/flight-cloud-puff.mp3",
+    "flight-finale": "/audio/flight-finale.mp3"
   }
 }

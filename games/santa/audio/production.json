@@ -385,6 +385,158 @@
       "category": "effect",
       "filename": "bell-c4.mp3",
       "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "guide-flight",
+      "category": "voice",
+      "filename": "guide-flight.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Hi! I'm Spark! Feed me a carrot, pick my scarf, and let's fly!"
+    },
+    {
+      "id": "flight-carrot",
+      "category": "voice",
+      "filename": "flight-carrot.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Mmm! That carrot was delicious!"
+    },
+    {
+      "id": "flight-ready",
+      "category": "voice",
+      "filename": "flight-ready.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Brian",
+      "script": "Ho, ho, ho! Spark, lead the way!"
+    },
+    {
+      "id": "flight-glow",
+      "category": "voice",
+      "filename": "flight-glow.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Look! My nose lights up the sky!"
+    },
+    {
+      "id": "flight-star",
+      "category": "voice",
+      "filename": "flight-star.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "You found a magic star!"
+    },
+    {
+      "id": "flight-rescue",
+      "category": "voice",
+      "filename": "flight-rescue.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Great catch! We saved a present!"
+    },
+    {
+      "id": "flight-delivery",
+      "category": "voice",
+      "filename": "flight-delivery.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Brian",
+      "script": "Time to deliver presents! Fly over each glowing house and tap the chimney."
+    },
+    {
+      "id": "flight-gift",
+      "category": "voice",
+      "filename": "flight-gift.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Brian",
+      "script": "Special delivery! Ho, ho, ho!"
+    },
+    {
+      "id": "flight-finish",
+      "category": "voice",
+      "filename": "flight-finish.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Brian",
+      "script": "You saved Christmas! Wonderful flying, little helper!"
+    },
+    {
+      "id": "flight-route",
+      "category": "voice",
+      "filename": "flight-route.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Drag me through the sky, or use the arrow buttons. Tap my glowing nose to find magic stars!"
+    },
+    {
+      "id": "flight-cloud",
+      "category": "voice",
+      "filename": "flight-cloud.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "A snowy cloud! Let's fly around it."
+    },
+    {
+      "id": "flight-wardrobe",
+      "category": "voice",
+      "filename": "flight-wardrobe.mp3",
+      "model": "elevenlabs/tts/eleven-v4",
+      "voice": "Liam",
+      "script": "Oh, I love it! Let's go!"
+    },
+    {
+      "id": "flight-carrot-bite",
+      "category": "effect",
+      "filename": "flight-carrot-bite.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "One little joyful crunchy carrot bite, vegetable snap and soft chew, close-up dry Foley; no mouth vocalization, music or background."
+    },
+    {
+      "id": "flight-nose-light",
+      "category": "effect",
+      "filename": "flight-nose-light.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Soft magical sparkle of tiny glass chimes rising and glowing, gentle warm Christmas magic, isolated, no voice or music."
+    },
+    {
+      "id": "flight-whoosh",
+      "category": "effect",
+      "filename": "flight-whoosh.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Gentle airy whoosh and three little real brass sleigh bells, starts quiet, builds briefly and fades as a flying sleigh takes off, no voices or music."
+    },
+    {
+      "id": "flight-star-chime",
+      "category": "effect",
+      "filename": "flight-star-chime.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Two delicate bright bell notes with soft twinkling decay, a friendly reward for collecting one magic star, not electronic or harsh."
+    },
+    {
+      "id": "flight-gift-catch",
+      "category": "effect",
+      "filename": "flight-gift-catch.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Small soft gift wrapped in paper caught in a padded mitten; light paper rustle, gentle pop and thump, cheerful, no voice."
+    },
+    {
+      "id": "flight-chimney-drop",
+      "category": "effect",
+      "filename": "flight-chimney-drop.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Soft falling wrapped Christmas present whooshes down chimney, comes to rest with soft padded thud and tiny jingling bell. Not loud, no voice."
+    },
+    {
+      "id": "flight-cloud-puff",
+      "category": "effect",
+      "filename": "flight-cloud-puff.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "A gentle airy snowy puff, soft fluffy wind as flying through a small snow cloud; reassuring, no impact or scary sound."
+    },
+    {
+      "id": "flight-finale",
+      "category": "effect",
+      "filename": "flight-finale.mp3",
+      "model": "elevenlabs/sound-effects/v3",
+      "prompt": "Happy original little orchestral glockenspiel and warm cluster of handbells as snow sparkles, short five-note ascending celebration, gentle decay, no voice, no existing music melody."
     }
   ]
 }
