@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "models": {
+    "voice": "elevenlabs/tts/eleven-v4",
+    "effects": "elevenlabs/sound-effects/v3"
+  },
+  "casting": {
+    "santa": "Brian",
+    "mrs": "Alice",
+    "elf": "Charlie",
+    "reindeer": "Liam",
+    "snow": "George",
+    "guide": "Matilda"
+  },
+  "format": "Mono 44.1 kHz MP3, 80 kbps; normalized voice -18 LUFS, effects -22 LUFS, -2 dBTP target. Handbell pitch shifted to approximate C4.",
+  "sources": [
+    {
+      "id": "santa-play-1",
+      "category": "voice",
+      "filename": "santa-play-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-dress",
+      "category": "voice",
+      "filename": "guide-dress.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-pack",
+      "category": "voice",
+      "filename": "guide-pack.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-tree",
+      "category": "voice",
+      "filename": "guide-tree.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-cookie",
+      "category": "voice",
+      "filename": "guide-cookie.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-snowman",
+      "category": "voice",
+      "filename": "guide-snowman.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-memory",
+      "category": "voice",
+      "filename": "guide-memory.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "guide-music",
+      "category": "voice",
+      "filename": "guide-music.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "santa-play-2",
+      "category": "voice",
+      "filename": "santa-play-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "santa-play-3",
+      "category": "voice",
+      "filename": "santa-play-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "mrs-play-1",
+      "category": "voice",
+      "filename": "mrs-play-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "mrs-play-2",
+      "category": "voice",
+      "filename": "mrs-play-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "mrs-play-3",
+      "category": "voice",
+      "filename": "mrs-play-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "reindeer-play-1",
+      "category": "voice",
+      "filename": "reindeer-play-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "reindeer-play-2",
+      "category": "voice",
+      "filename": "reindeer-play-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "reindeer-play-3",
+      "category": "voice",
+      "filename": "reindeer-play-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "elf-play-1",
+      "category": "voice",
+      "filename": "elf-play-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "elf-play-2",
+      "category": "voice",
+      "filename": "elf-play-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "elf-play-3",
+      "category": "voice",
+      "filename": "elf-play-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "snow-play-1",
+      "category": "voice",
+      "filename": "snow-play-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "snow-play-2",
+      "category": "voice",
+      "filename": "snow-play-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "snow-play-3",
+      "category": "voice",
+      "filename": "snow-play-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "santa-hello",
+      "category": "voice",
+      "filename": "santa-hello.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "mrs-hello",
+      "category": "voice",
+      "filename": "mrs-hello.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "reindeer-hello",
+      "category": "voice",
+      "filename": "reindeer-hello.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "elf-hello",
+      "category": "voice",
+      "filename": "elf-hello.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "snow-hello",
+      "category": "voice",
+      "filename": "snow-hello.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-1",
+      "category": "voice",
+      "filename": "pack-count-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-2",
+      "category": "voice",
+      "filename": "pack-count-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-3",
+      "category": "voice",
+      "filename": "pack-count-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-4",
+      "category": "voice",
+      "filename": "pack-count-4.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-5",
+      "category": "voice",
+      "filename": "pack-count-5.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-6",
+      "category": "voice",
+      "filename": "pack-count-6.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-7",
+      "category": "voice",
+      "filename": "pack-count-7.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-count-8",
+      "category": "voice",
+      "filename": "pack-count-8.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-full",
+      "category": "voice",
+      "filename": "pack-full.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-ready",
+      "category": "voice",
+      "filename": "pack-ready.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "pack-launch",
+      "category": "voice",
+      "filename": "pack-launch.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-0",
+      "category": "voice",
+      "filename": "ornament-0.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-1",
+      "category": "voice",
+      "filename": "ornament-1.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-2",
+      "category": "voice",
+      "filename": "ornament-2.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-3",
+      "category": "voice",
+      "filename": "ornament-3.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-4",
+      "category": "voice",
+      "filename": "ornament-4.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-5",
+      "category": "voice",
+      "filename": "ornament-5.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-6",
+      "category": "voice",
+      "filename": "ornament-6.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ornament-7",
+      "category": "voice",
+      "filename": "ornament-7.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "cookie-thanks",
+      "category": "voice",
+      "filename": "cookie-thanks.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "snow-storm",
+      "category": "voice",
+      "filename": "snow-storm.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "memory-complete",
+      "category": "voice",
+      "filename": "memory-complete.mp3",
+      "model": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "id": "ui-tap",
+      "category": "effect",
+      "filename": "ui-tap.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "cloth-swish",
+      "category": "effect",
+      "filename": "cloth-swish.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "gift-pack",
+      "category": "effect",
+      "filename": "gift-pack.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "sack-close",
+      "category": "effect",
+      "filename": "sack-close.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "sleigh-launch",
+      "category": "effect",
+      "filename": "sleigh-launch.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "ornament-clink",
+      "category": "effect",
+      "filename": "ornament-clink.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "cookie-topping",
+      "category": "effect",
+      "filename": "cookie-topping.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "cookie-crunch",
+      "category": "effect",
+      "filename": "cookie-crunch.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "snow-magic",
+      "category": "effect",
+      "filename": "snow-magic.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "card-flip",
+      "category": "effect",
+      "filename": "card-flip.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "match",
+      "category": "effect",
+      "filename": "match.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "reward",
+      "category": "effect",
+      "filename": "reward.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    },
+    {
+      "id": "bell-c4",
+      "category": "effect",
+      "filename": "bell-c4.mp3",
+      "model": "elevenlabs/sound-effects/v3"
+    }
+  ]
+}
