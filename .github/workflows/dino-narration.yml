@@ -56,6 +56,13 @@ jobs:
           assert.equal(await pets.count(),2)
           await p.waitForFunction(()=>document.querySelector('#story').textContent.includes('hello'))
           console.log('PAIR',await p.locator('#story').innerText())
+          let moving=await pets.evaluateAll(async animals=>{
+            let before=animals.map(a=>a.getBoundingClientRect().x)
+            await new Promise(r=>setTimeout(r,550))
+            return animals.map((a,i)=>Math.abs(a.getBoundingClientRect().x-before[i]))
+          })
+          console.log('Walking during greeting',moving)
+          assert(moving.every(dx=>dx>10))
           await p.locator('#freeze').click()
           let position=()=>pets.first().evaluate(el=>el.style.transform)
           let x=await position()
