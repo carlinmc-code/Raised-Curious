@@ -39,6 +39,10 @@
     overflow-x: hidden;
   }
 
+  .home-lab-back { position:absolute; z-index:3; top:12px; left:16px; min-height:44px; display:inline-flex; align-items:center; padding:8px 12px; color:var(--bg); border:1px solid var(--rule); border-radius:var(--radius); text-decoration:none; font-weight:700; }
+  #controls .controls-brand { min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; }
+  .home-lab-back:focus-visible, #controls .controls-brand:focus-visible { outline:3px solid var(--gold-mid); outline-offset:3px; }
+
   /* ── HERO ── */
   #hero {
     background: var(--ink);
@@ -711,6 +715,7 @@
 
 <!-- HERO -->
 <section id="hero">
+  <a class="home-lab-back" href="/games/index.html">← All Games</a>
   <div class="hero-bg"></div>
   <div class="hero-deco deco-1">🧪</div>
   <div class="hero-deco deco-2">⚗️</div>
@@ -742,7 +747,7 @@
 
 <!-- CONTROLS -->
 <div id="controls">
-  <span class="controls-brand">The Home Lab</span>
+  <a class="controls-brand" href="/games/index.html" aria-label="Back to all games">← All Games</a>
 
   <div class="search-wrap">
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1172,7 +1177,7 @@ document.getElementById('tier-filters').addEventListener('click', e => {
   const btn = e.target.closest('[data-tier]');
   if (!btn) return;
   activeTier = btn.dataset.tier;
-  document.querySelectorAll('[data-tier]').forEach(b => {
+  document.querySelectorAll('#tier-filters [data-tier]').forEach(b => {
     b.className = 'filter-btn';
     if (b.dataset.tier === activeTier) {
       b.classList.add(activeTier === 'all' ? 'active-all' : 'active-tier-' + activeTier.toLowerCase());
@@ -1190,7 +1195,7 @@ document.getElementById('cat-filters').addEventListener('click', e => {
     activeCat = null;
     btn.classList.remove('active-cat');
   } else {
-    document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active-cat'));
+    document.querySelectorAll('#cat-filters [data-cat]').forEach(b => b.classList.remove('active-cat'));
     activeCat = cat;
     btn.classList.add('active-cat');
   }
