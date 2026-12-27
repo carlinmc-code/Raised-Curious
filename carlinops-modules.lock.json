@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "modules": {
+    "M008": {
+      "adapter": "rc-consent-v1",
+      "version": "1.0.0",
+      "path": "js/analytics-consent.js",
+      "sha256": "eb6d1b0dfab9b6e05c2a89b61ecd7424aec0dde990133f007bf6db3bfc3129c1",
+      "dataPolicy": "existing adult opt-in page analytics only; no new telemetry or permissions",
+      "sourceBlob": "0d07718aa952ecb5c7fdbb992ea50c2b26b956d6"
+    }
+  }
+}
