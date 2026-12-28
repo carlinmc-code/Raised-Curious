@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Page not found — Raised Curious</title>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.missing-page { max-width: 750px; margin: 0 auto; padding: clamp(110px, 16vw, 180px) 24px 100px; min-height: 62vh; }
+.missing-page__eyebrow { font-family: var(--font-mono); color: var(--forest); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.missing-page h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.13; margin: 12px 0 16px; }
+.missing-page p { max-width: 48ch; font-size: 1.1rem; }
+.missing-page__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.missing-page__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 18px; border: 1px solid var(--forest); border-radius: var(--radius); color: var(--forest); font-weight: 700; text-decoration: none; }
+.missing-page__links a:first-child { background: var(--forest); color: var(--cream); }
+.missing-page a:focus-visible, .site-nav a:focus-visible, .nav-hamburger:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a href="/" class="site-nav__logo">Raised<span>Curious</span></a>
+    <ul class="site-nav__links" id="main-nav-links">
+      <li><a href="/experiments/">The Lab</a></li>
+      <li><a href="/weekend/">Weekend</a></li>
+      <li><a href="/games/">Games</a></li>
+      <li><a href="/outside/">Outside</a></li>
+      <li><a href="/printables/">Printables</a></li>
+      <li><a href="/about/">About</a></li>
+      
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu" aria-controls="main-nav-links" aria-expanded="false">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+        <rect width="22" height="2" rx="1" fill="#1C1A16"/>
+        <rect y="7" width="16" height="2" rx="1" fill="#1C1A16"/>
+        <rect y="14" width="22" height="2" rx="1" fill="#1C1A16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<main class="missing-page" id="main">
+  <p class="missing-page__eyebrow">Page not found</p>
+  <h1>That trail ends here.</h1>
+  <p>The page may have moved, or the link may be incorrect. Head back to explore experiments, games and ideas for curious families.</p>
+  <div class="missing-page__links">
+    <a href="/">Back to home</a>
+    <a href="/experiments/">Explore the Lab</a>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <div class="logo">Raised<span>Curious</span></div>
+      <p>Science experiments, weekend adventures, games, and outdoor ideas for families who like to make things. Always free.</p>
+    </div>
+    <div class="site-footer__col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="/experiments/">The Lab</a></li>
+        <li><a href="/weekend/">Weekend Playbook</a></li>
+        <li><a href="/games/">Games</a></li>
+        <li><a href="/outside/">Outside</a></li>
+        <li><a href="/printables/">Printables</a></li>
+        <li><a href="https://play.raisedcurious.com">Play</a></li>
+        <li><a href="https://campfire.raisedcurious.com">Campfire</a></li>
+        <li><a href="https://wiggle-world2.raisedcurious.com">Wiggle World</a></li>
+        <li><a href="https://parlour.raisedcurious.com">Parlour</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h5>By Level</h5>
+      <ul>
+        <li><a href="/experiments/#beginner">🌱 Beginner</a></li>
+        <li><a href="/experiments/#explorer">🔭 Explorer</a></li>
+        <li><a href="/experiments/#scientist">⚗️ Scientist</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        
+        
+        
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 RaisedCurious.com · Carlin Family Ventures LLC</span>
+    <span>Tampa, FL · Made with curiosity</span>
+  </div>
+<p class="site-footer__bottom"><a href="/privacy/">Privacy &amp; measurement</a></p>
+</footer>
+<script src="/js/site.js?v=20261215"></script>
+<script>
+(function () {
+ const button=document.querySelector('.nav-hamburger');
+ const menu=document.getElementById('main-nav-links');
+ button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(menu.classList.contains('open'))));
+})();
+</script>
+</body>
+</html>
